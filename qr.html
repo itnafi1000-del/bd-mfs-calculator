@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>টাকা হিসাব — দোকানের জন্য প্রিন্টযোগ্য QR কোড পোস্টার</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      background: #f4f6fb;
+      color: #111827;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      border: none;
+      background: #e2136e;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(226, 19, 110, 0.25);
+    }
+    .btn.secondary {
+      background: #fff;
+      color: #111827;
+      border: 1.5px solid #e5e8f0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .poster {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(17, 24, 39, 0.12);
+      border: 2px solid #e5e8f0;
+      text-align: center;
+    }
+    .poster-head {
+      background: linear-gradient(135deg, #e2136e, #8c3494);
+      color: #fff;
+      padding: 24px 20px 20px;
+    }
+    .poster-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 700;
+      margin: 0 auto 10px;
+    }
+    .poster-head h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .poster-head p {
+      font-size: 15px;
+      opacity: 0.94;
+    }
+    .poster-body {
+      padding: 26px 24px 24px;
+    }
+    .scan-label {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+    .qr-frame {
+      display: inline-block;
+      padding: 14px;
+      border-radius: 20px;
+      background: #fff;
+      border: 3px solid #111827;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+    }
+    .qr-frame img {
+      width: 240px;
+      height: 240px;
+      display: block;
+    }
+    .short-link {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #e2136e;
+      background: rgba(226, 19, 110, 0.08);
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.2px;
+    }
+    .providers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f4f6fb;
+      border: 1px solid #e5e8f0;
+      color: #374151;
+    }
+    .desc {
+      font-size: 13.5px;
+      color: #5b6475;
+      line-height: 1.5;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .actions { display: none; }
+      .poster {
+        box-shadow: none;
+        border: 2px solid #d1d5db;
+        max-width: 100%;
+        width: 148mm;
+        margin: 12mm auto;
+      }
+      .poster-head {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="actions">
+    <button class="btn" type="button" onclick="window.print()">🖨️ প্রিন্ট করুন</button>
+    <a class="btn secondary" href="taka-hishab-qr.png" download="taka-hishab-qr.png">⬇️ QR PNG ডাউনলোড</a>
+    <a class="btn secondary" href="taka-hishab-qr.svg" download="taka-hishab-qr.svg">⬇️ QR SVG ডাউনলোড</a>
+    <a class="btn secondary" href="./">← মূল ওয়েবসাইটে ফিরুন</a>
+  </div>
+
+  <div class="poster">
+    <div class="poster-head">
+      <div class="poster-logo">৳</div>
+      <h1>টাকা হিসাব</h1>
+      <p>ক্যাশ আউট চার্জ ও টাকা তোলার ক্যালকুলেটর</p>
+    </div>
+    <div class="poster-body">
+      <div class="scan-label">📱 ক্যামেরা দিয়ে স্ক্যান করুন</div>
+      <div class="qr-frame">
+        <img src="taka-hishab-qr.png" alt="Taka Hishab QR Code">
+      </div>
+      <div>
+        <span class="short-link">is.gd/takahishab</span>
+      </div>
+      <div class="providers">
+        <span class="pill" style="color:#e2136e;">বিকাশ</span>
+        <span class="pill" style="color:#d97706;">নগদ</span>
+        <span class="pill" style="color:#8c3494;">রকেট</span>
+        <span class="pill" style="color:#0066b3;">উপায়</span>
+        <span class="pill" style="color:#00a651;">ট্যাপ</span>
+        <span class="pill" style="color:#e11d48;">ওকে ওয়ালেট</span>
+        <span class="pill" style="color:#0f766e;">মেঘনাপে</span>
+      </div>
+      <p class="desc">
+        ব্যালেন্স থেকে সর্বোচ্চ কত টাকা তোলা যাবে, প্রিয় এজেন্ট চার্জ, সব MFS তুলনা এবং টাকা তোলার নিয়ম সহজেই দেখুন।
+      </p>
+    </div>
+  </div>
+</body>
+</html>
