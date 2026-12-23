@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>টাকা হিসাব — বিকাশ, নগদ, রকেট ও উপায় ক্যাশ আউট ক্যালকুলেটর</title>
+  <meta name="description" content="বিকাশ (প্রিয় এজেন্টসহ), নগদ, রকেট, উপায়, ট্যাপ, ওকে ওয়ালেট ও মেঘনাপে-তে ব্যালেন্স থেকে সর্বোচ্চ কত টাকা তোলা যাবে এবং নির্দিষ্ট টাকা তুলতে কত খরচ হবে তা সহজে হিসাব করুন।">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">৳</div>
+        <div>
+          <h1 class="brand-title">টাকা হিসাব</h1>
+          <p class="brand-sub">বাংলাদেশি MFS ক্যাশ আউট ও চার্জ ক্যালকুলেটর</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" title="ডার্ক/লাইট মোড পরিবর্তন" aria-label="থিম পরিবর্তন">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist" aria-label="প্রধান মেনু">
+      <button class="nav-tab active" type="button" role="tab" data-view="mfs" aria-selected="true">
+        <span>⚡</span> ক্যাশ আউট হিসাব
+      </button>
+      <button class="nav-tab" type="button" role="tab" data-view="compare" aria-selected="false">
+        <span>📊</span> সব MFS তুলনা
+      </button>
+      <button class="nav-tab" type="button" role="tab" data-view="calculator" aria-selected="false">
+        <span>🧮</span> ক্যালকুলেটর
+      </button>
+    </nav>
+
+    <!-- Main MFS View -->
+    <main id="view-mfs" class="view active">
+      <div class="grid-layout">
+        <!-- Left Column: Inputs -->
+        <section class="card input-card">
+          <!-- Mode Switcher -->
+          <div class="mode-switch" role="group" aria-label="হিসাবের ধরন">
+            <button id="modeMaxBtn" class="mode-btn active" type="button" data-mode="max">
+              ব্যালেন্স থেকে সর্বোচ্চ কত তুলব?
+            </button>
+            <button id="modeChargeBtn" class="mode-btn" type="button" data-mode="charge">
+              নির্দিষ্ট টাকা তুলতে কত খরচ?
+            </button>
+          </div>
+
+          <!-- Amount Input -->
+          <div class="field-group">
+            <label for="amountInput" id="amountLabel" class="field-label">
+              আপনার অ্যাকাউন্টে কত টাকা আছে?
+            </label>
+            <div class="amount-box">
+              <span class="currency-prefix">৳</span>
+              <input
+                id="amountInput"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="any"
+                placeholder="যেমন: 10125"
+                value="10125"
+                autocomplete="off"
+              >
+              <button id="clearAmountBtn" class="clear-inline-btn" type="button" title="মুছে ফেলুন" aria-label="পরিমাণ মুছে ফেলুন">✕</button>
+            </div>
+            <div class="quick-chips" id="quickChips">
+              <button type="button" class="chip" data-val="1000">৳১,০০০</button>
+              <button type="button" class="chip" data-val="2000">৳২,০০০</button>
+              <button type="button" class="chip" data-val="5000">৳৫,০০০</button>
+              <button type="button" class="chip" data-val="10000">৳১০,০০০</button>
+              <button type="button" class="chip" data-val="10125">৳১০,১২৫</button>
+              <button type="button" class="chip" data-val="20000">৳২০,০০০</button>
+              <button type="button" class="chip" data-val="25000">৳২৫,০০০</button>
+              <button type="button" class="chip" data-val="50000">৳৫০,০০০</button>
+            </div>
+          </div>
+
+          <!-- Provider Selector -->
+          <div class="field-group">
+            <label class="field-label">MFS সেবা নির্বাচন করুন</label>
+            <div id="providerGrid" class="provider-grid"></div>
+          </div>
+
+          <!-- Channel / Option Selector -->
+          <div class="field-group">
+            <div class="label-row">
+              <label class="field-label">ক্যাশ আউটের মাধ্যম</label>
+              <span id="rateBadge" class="rate-badge">৳১৩.৯৫ / হাজার</span>
+            </div>
+            <div id="channelList" class="channel-list"></div>
+          </div>
+
+          <!-- bKash Priyo Limit Helper (shown conditionally) -->
+          <div id="priyoBox" class="priyo-box hidden">
+            <div class="priyo-header">
+              <span>⭐ প্রিয় এজেন্ট লিমিট (ঐচ্ছিক)</span>
+              <span class="priyo-hint">মাসিক সর্বোচ্চ ৳৫০,০০০</span>
+            </div>
+            <label for="priyoLimitInput" class="priyo-label">
+              এই মাসে আপনার কত টাকা প্রিয় এজেন্ট লিমিট বাকি আছে?
+            </label>
+            <div class="priyo-input-row">
+              <span class="currency-small">৳</span>
+              <input id="priyoLimitInput" type="number" min="0" max="50000" step="100" value="50000">
+            </div>
+            <p class="priyo-note">লিমিটের বেশি হলে বাকি অংশে সাধারণ এজেন্ট রেট (৳১৮.৫০/হাজার) স্বয়ংক্রিয়ভাবে হিসাব হবে।</p>
+          </div>
+
+          <!-- Custom Rate Box (shown conditionally) -->
+          <div id="customRateBox" class="priyo-box hidden">
+            <div class="priyo-header">
+              <span>⚙️ কাস্টম চার্জ রেট</span>
+            </div>
+            <label for="customRateInput" class="priyo-label">
+              প্রতি ১,০০০ টাকায় চার্জ কত? (৳)
+            </label>
+            <div class="priyo-input-row">
+              <span class="currency-small">৳</span>
+              <input id="customRateInput" type="number" min="0" max="200" step="0.01" value="14.90">
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Results -->
+        <section class="card result-card">
+          <div class="result-top">
+            <div class="result-provider-pill" id="resultProviderPill">
+              <span class="dot" id="resultDot"></span>
+              <span id="resultProviderText">বিকাশ • প্রিয় এজেন্ট</span>
+            </div>
+            <button id="copyResultBtn" class="copy-btn" type="button">
+              <span>📋</span> কপি করুন
+            </button>
+          </div>
+
+          <!-- Primary Hero Metric -->
+          <div class="hero-metric">
+            <p id="heroCaption" class="hero-caption">সর্বোচ্চ ক্যাশ আউট করতে পারবেন (পূর্ণ টাকা)</p>
+            <div id="heroAmount" class="hero-amount">৳0</div>
+            <p id="heroSub" class="hero-sub">দশমিকসহ সর্বোচ্চ: ৳0.00</p>
+          </div>
+
+          <!-- Breakdown Stats -->
+          <div class="breakdown-grid">
+            <div class="stat-box">
+              <span class="stat-label" id="stat1Label">ক্যাশ আউট চার্জ</span>
+              <strong class="stat-value" id="stat1Value">৳0.00</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label" id="stat2Label">অ্যাকাউন্টে বাকি থাকবে</span>
+              <strong class="stat-value" id="stat2Value">৳0.00</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label" id="stat3Label">প্রতি হাজারে খরচ</span>
+              <strong class="stat-value" id="stat3Value">৳0.00</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label" id="stat4Label">শতকরা হার</span>
+              <strong class="stat-value" id="stat4Value">0.00%</strong>
+            </div>
+          </div>
+
+          <!-- Split Charge Notice (for bKash Priyo overflow) -->
+          <div id="splitNotice" class="split-notice hidden"></div>
+
+          <!-- Formula / Explanation -->
+          <div class="explain-box" id="explainBox">
+            <div class="explain-title">💡 কীভাবে হিসাব করা হলো</div>
+            <p id="explainText" class="explain-text"></p>
+          </div>
+
+          <!-- Mini Quick Comparison -->
+          <div class="mini-compare">
+            <div class="mini-compare-header">
+              <span>এই অ্যামাউন্টে সবচেয়ে কম খরচ</span>
+              <button type="button" class="link-btn" id="openCompareTabBtn">সবগুলো দেখুন →</button>
+            </div>
+            <div id="miniCompareList" class="mini-compare-list"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Compare All MFS View -->
+    <section id="view-compare" class="view">
+      <div class="card">
+        <div class="compare-header">
+          <div>
+            <h2>সব MFS-এর চার্জ তুলনা</h2>
+            <p class="muted" id="compareSubtitle">একই পরিমাণ টাকায় কোন মাধ্যমে কত খরচ ও কত তোলা যাবে</p>
+          </div>
+          <div class="compare-controls">
+            <div class="inline-amount">
+              <span>৳</span>
+              <input id="compareAmountInput" type="number" inputmode="decimal" min="0" value="10125" aria-label="তুলনার পরিমাণ">
+            </div>
+            <select id="compareModeSelect" class="select-input" aria-label="তুলনার ধরন">
+              <option value="max">ব্যালেন্স থেকে সর্বোচ্চ</option>
+              <option value="charge">নির্দিষ্ট টাকা তোলার খরচ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>সার্ভিস ও মাধ্যম</th>
+                <th>রেট / হাজার</th>
+                <th id="thCol3">সর্বোচ্চ তোলা যাবে</th>
+                <th id="thCol4">চার্জ</th>
+                <th id="thCol5">অবশিষ্ট</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Built-in Standard Calculator View -->
+    <section id="view-calculator" class="view">
+      <div class="calc-layout">
+        <div class="card calc-card">
+          <div class="calc-display">
+            <div id="calcExpr" class="calc-expr">&nbsp;</div>
+            <div id="calcResult" class="calc-result">0</div>
+          </div>
+          <div class="calc-actions-top">
+            <button type="button" id="sendToMaxBtn" class="use-btn">ব্যালেন্সে বসাও</button>
+            <button type="button" id="sendToChargeBtn" class="use-btn secondary">তোলার টাকায় বসাও</button>
+          </div>
+          <div class="calc-keys" id="calcKeys">
+            <button type="button" class="ckey op-clear" data-action="clear">C</button>
+            <button type="button" class="ckey op" data-action="backspace">⌫</button>
+            <button type="button" class="ckey op" data-val="%">%</button>
+            <button type="button" class="ckey op-accent" data-val="/">÷</button>
+
+            <button type="button" class="ckey" data-val="7">7</button>
+            <button type="button" class="ckey" data-val="8">8</button>
+            <button type="button" class="ckey" data-val="9">9</button>
+            <button type="button" class="ckey op-accent" data-val="*">×</button>
+
+            <button type="button" class="ckey" data-val="4">4</button>
+            <button type="button" class="ckey" data-val="5">5</button>
+            <button type="button" class="ckey" data-val="6">6</button>
+            <button type="button" class="ckey op-accent" data-val="-">−</button>
+
+            <button type="button" class="ckey" data-val="1">1</button>
+            <button type="button" class="ckey" data-val="2">2</button>
+            <button type="button" class="ckey" data-val="3">3</button>
+            <button type="button" class="ckey op-accent" data-val="+">+</button>
+
+            <button type="button" class="ckey" data-val="00">00</button>
+            <button type="button" class="ckey" data-val="0">0</button>
+            <button type="button" class="ckey" data-val=".">.</button>
+            <button type="button" class="ckey op-eq" data-action="equals">=</button>
+          </div>
+        </div>
+
+        <div class="card history-card">
+          <div class="history-header">
+            <h3>হিসাবের ইতিহাস</h3>
+            <button type="button" id="clearHistoryBtn" class="link-btn">মুছুন</button>
+          </div>
+          <div id="calcHistory" class="history-list">
+            <p class="muted">এখনো কোনো হিসাব নেই। ক্যালকুলেটরে হিসাব করে সহজেই ক্যাশ আউট পেজে পাঠাতে পারবেন।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="footer">
+      <p>
+        <strong>দ্রষ্টব্য:</strong> উল্লেখিত চার্জসমূহ ভ্যাটসহ আনুমানিক অফিসিয়াল রেট অনুযায়ী (বিকাশ প্রিয় এজেন্ট ৳১৩.৯৫/হাজার, সাধারণ ৳১৮.৫০/হাজার, নগদ অ্যাপ ৳১২.৯৯/হাজার, রকেট এজেন্ট ৳১৬.৭০/হাজার, উপায় ৳১১.৯৯/হাজার ইত্যাদি)। প্রোভাইডাররা সময়ে সময়ে রেট বা অফার পরিবর্তন করতে পারে, তাই লেনদেন নিশ্চিত করার আগে অ্যাপে দেখানো চার্জ দেখে নিন।
+      </p>
+      <p class="footer-credit">তৈরি করা হয়েছে ভালোবাসা দিয়ে 🇧🇩 • <a href="https://github.com/itnafi1000-del/bd-mfs-calculator" target="_blank" rel="noopener">GitHub</a></p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">কপি হয়েছে!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
