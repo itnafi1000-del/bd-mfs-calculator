@@ -980,6 +980,152 @@ body {
   font-weight: 700;
 }
 
+/* Cash-Out Guide View */
+.guide-header-card {
+  margin-bottom: 18px;
+}
+
+.guide-top h2 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.guide-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.guide-filter-btn {
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.guide-filter-btn:hover {
+  border-color: var(--accent);
+}
+
+.guide-filter-btn.active {
+  background: var(--g-color, var(--accent));
+  border-color: var(--g-color, var(--accent));
+  color: #fff;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--g-color, var(--accent));
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guide-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.guide-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.guide-badge-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--g-color, var(--accent));
+  flex-shrink: 0;
+}
+
+.guide-title-wrap h3 {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.guide-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ussd-copy-btn {
+  border: 1px dashed var(--g-color, var(--accent));
+  background: var(--surface-soft);
+  color: var(--g-color, var(--accent));
+  font-family: 'Inter', monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.ussd-copy-btn:hover {
+  background: var(--g-color, var(--accent));
+  color: #fff;
+}
+
+.guide-section {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+
+.guide-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.guide-steps {
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guide-note {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: rgba(245, 158, 11, 0.09);
+  border-left: 3px solid #f59e0b;
+  padding: 8px 11px;
+  border-radius: 0 9px 9px 0;
+  line-height: 1.5;
+}
+
 /* Footer */
 .footer {
   margin-top: 26px;
@@ -1042,14 +1188,18 @@ body {
 
   .nav-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     width: 100%;
   }
 
   .nav-tab {
     justify-content: center;
-    padding: 9px 6px;
+    padding: 9px 8px;
     font-size: 12.5px;
+  }
+
+  .guide-grid {
+    grid-template-columns: 1fr;
   }
 
   .provider-grid {

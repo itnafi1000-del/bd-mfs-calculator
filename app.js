@@ -394,7 +394,230 @@ const el = {
   sendToChargeBtn: document.getElementById('sendToChargeBtn'),
   calcHistory: document.getElementById('calcHistory'),
   clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+  // Guide
+  guideFilterBar: document.getElementById('guideFilterBar'),
+  guideGrid: document.getElementById('guideGrid'),
 };
+
+// Cash-Out Guides for All Supported Bangladeshi MFS Providers
+const GUIDE_DATA = [
+  {
+    id: 'bkash',
+    nameBn: 'বিকাশ',
+    nameEn: 'bKash',
+    color: '#e2136e',
+    ussd: '*247#',
+    appSteps: [
+      'বিকাশ অ্যাপ খুলে আপনার পিন দিয়ে লগইন করুন।',
+      'হোম স্ক্রিন থেকে "ক্যাশ আউট" (Cash Out) অপশনে ট্যাপ করুন।',
+      'এজেন্ট নম্বর লিখুন বা QR কোড স্ক্যান করুন (প্রিয় এজেন্ট হলে কম চার্জ দেখাবে)।',
+      'টাকার পরিমাণ লিখে পিন দিয়ে ট্যাপ করে ধরে রাখুন।',
+    ],
+    ussdSteps: [
+      'ফোনের ডায়াল প্যাড থেকে *247# ডায়াল করুন।',
+      'Cash Out সিলেক্ট করে "From Agent" বেছে নিন।',
+      'এজেন্টের বিকাশ নম্বর ও টাকার পরিমাণ দিন।',
+      'পিন নম্বর দিয়ে কনফার্ম করুন।',
+    ],
+    atmSteps: [
+      'বিকাশ অ্যাপ বা *247# থেকে "Cash Out → From ATM" নির্বাচন করুন।',
+      'পিন দিয়ে ওয়ান-টাইম সিকিউরিটি কোড (OTP) নিন (মেয়াদ ৫ মিনিট)।',
+      'BRAC Bank, City Bank বা Q-Cash এটিএম-এ গিয়ে "bKash Cash Out" সিলেক্ট করে নম্বর, পরিমাণ ও কোড দিন।',
+    ],
+    tip: '⭐ প্রিয় এজেন্ট সেট করতে: অ্যাপ → ক্যাশ আউট → প্রিয় এজেন্ট (সর্বোচ্চ ২টি এজেন্ট)। মাসে ৳৫০,০০০ পর্যন্ত ৳১৩.৯৫/হাজার চার্জ কাটবে।',
+  },
+  {
+    id: 'nagad',
+    nameBn: 'নগদ',
+    nameEn: 'Nagad',
+    color: '#f7941d',
+    ussd: '*167#',
+    appSteps: [
+      'নগদ অ্যাপে লগইন করে "ক্যাশ আউট" অপশনে ট্যাপ করুন।',
+      'এজেন্টের নম্বর দিন অথবা QR কোড স্ক্যান করুন।',
+      'টাকার পরিমাণ লিখে পরের ধাপে যান (অ্যাপে ৳১২.৯৯/হাজার রেট)।',
+      'পিন দিয়ে ট্যাপ করে ধরে লেনদেন সম্পন্ন করুন।',
+    ],
+    ussdSteps: [
+      'ফোন থেকে *167# ডায়াল করুন।',
+      'মেনু থেকে "1. Cash Out" নির্বাচন করুন।',
+      'উদ্যোক্তার (এজেন্ট) নগদ নম্বর ও টাকার পরিমাণ লিখুন।',
+      'আপনার পিন নম্বর দিয়ে নিশ্চিত করুন (USSD রেট ৳১৫.০০/হাজার)।',
+    ],
+    atmSteps: [
+      'নগদ সাধারণত এজেন্ট/উদ্যোক্তা পয়েন্টের মাধ্যমে ক্যাশ আউট সুবিধা দেয়।',
+      'নগদ ইসলামিক অ্যাকাউন্টের ক্ষেত্রে অ্যাপ ও USSD উভয়েই ৳১৫.০০/হাজার চার্জ প্রযোজ্য।',
+    ],
+    tip: '💡 কম চার্জ পেতে বাটন ফোনের (*167#) বদলে নগদ অ্যাপ ব্যবহার করুন — প্রতি হাজারে প্রায় ৳২.০১ সাশ্রয় হবে।',
+  },
+  {
+    id: 'rocket',
+    nameBn: 'রকেট',
+    nameEn: 'Rocket',
+    color: '#8c3494',
+    ussd: '*322#',
+    appSteps: [
+      'রকেট অ্যাপ খুলে পিন দিয়ে লগইন করুন।',
+      '"Cash Out" অপশনে ট্যাপ করুন।',
+      '"Agent" বা "ATM/Branch" অপশন বেছে নিন।',
+      'এজেন্ট নম্বর/পরিমাণ ও পিন দিয়ে কনফার্ম করুন।',
+    ],
+    ussdSteps: [
+      'ফোনে *322# ডায়াল করুন।',
+      '"Cash Out" মেনু নির্বাচন করে এজেন্টের ১২ সংখ্যার নম্বর দিন।',
+      'টাকার পরিমাণ লিখে পিন দিন।',
+      'এসএমএস কনফার্মেশন পেলেই এজেন্টের কাছ থেকে টাকা সংগ্রহ করুন।',
+    ],
+    atmSteps: [
+      'DBBL এটিএম-এ গিয়ে "Mobile Banking / Rocket" অপশন সিলেক্ট করুন।',
+      'রকেট অ্যাপ বা *322# থেকে সিকিউরিটি কোড (ATM Cash Out) জেনারেট করুন।',
+      'এটিএম-এ আপনার ১২ সংখ্যার রকেট নম্বর, পরিমাণ ও কোড দিয়ে টাকা তুলুন (চার্জ মাত্র ৳৯.০০/হাজার)।',
+    ],
+    tip: '💡 এজেন্টের চেয়ে DBBL এটিএম বুথ থেকে তুললে অনেক কম খরচ (০.৯০% বনাম ১.৬৭%)। স্যালারি/উপবৃত্তি অ্যাকাউন্টে এজেন্ট চার্জও ০.৯০%।',
+  },
+  {
+    id: 'upay',
+    nameBn: 'উপায়',
+    nameEn: 'Upay',
+    color: '#0066b3',
+    ussd: '*268#',
+    appSteps: [
+      'উপায় অ্যাপে লগইন করে "ক্যাশ আউট" বাটনে ট্যাপ করুন।',
+      'এজেন্টের নম্বর দিন অথবা QR স্ক্যান করুন।',
+      'টাকার পরিমাণ লিখে পিন দিয়ে স্লাইড/ট্যাপ করে নিশ্চিত করুন।',
+    ],
+    ussdSteps: [
+      'ডায়াল প্যাড থেকে *268# ডায়াল করুন।',
+      '"Cash Out" সিলেক্ট করে এজেন্ট নম্বর দিন।',
+      'পরিমাণ ও পিন নম্বর দিয়ে কনফার্ম করুন।',
+    ],
+    atmSteps: [
+      'উপায় অ্যাপ → ক্যাশ আউট → "ATM" সিলেক্ট করে টাকা ও পিন দিয়ে কোড নিন।',
+      'যেকোনো UCB এটিএম বুথে গিয়ে "upay Cash Out" অপশনে কোড ও নম্বর দিয়ে টাকা তুলুন (চার্জ ৳৮.০০/হাজার)।',
+    ],
+    tip: '💡 এজেন্টে ৳১১.৯৯/হাজার ডিসকাউন্ট রেট সাধারণত মাসিক ৳৩০,০০০ পর্যন্ত প্রযোজ্য। এটিএম থেকে তুললে আরও কম খরচ।',
+  },
+  {
+    id: 'tap',
+    nameBn: 'ট্যাপ',
+    nameEn: 'TAP',
+    color: '#00a651',
+    ussd: '*733#',
+    appSteps: [
+      'TAP অ্যাপে লগইন করে "Cash Out" নির্বাচন করুন।',
+      'এজেন্টের নম্বর বা QR কোড দিয়ে টাকার পরিমাণ লিখুন।',
+      'পিন দিয়ে নিশ্চিত করুন (অ্যাপে ১.৪৭%)।',
+    ],
+    ussdSteps: [
+      'ফোনে *733# ডায়াল করুন।',
+      '"Cash Out" সিলেক্ট করে এজেন্ট নম্বর ও পরিমাণ দিন।',
+      'পিন দিয়ে কনফার্ম করুন (USSD রেট ১.৮০%)।',
+    ],
+    atmSteps: [
+      'ট্রাস্ট ব্যাংকের শাখা (Bank Branch) থেকে ক্যাশ আউট করলে মাত্র ১.০০% (৳১০/হাজার) চার্জ লাগে।',
+    ],
+    tip: '💡 স্টুডেন্ট অ্যাকাউন্ট হলে এজেন্টে কম চার্জে (১.২০%) ক্যাশ আউট করা যায়।',
+  },
+  {
+    id: 'okwallet',
+    nameBn: 'ওকে ওয়ালেট',
+    nameEn: 'OK Wallet',
+    color: '#e11d48',
+    ussd: '*269#',
+    appSteps: [
+      'ওকে ওয়ালেট অ্যাপ খুলে "Cash Out" অপশনে যান।',
+      'এজেন্ট নম্বর লিখে বা QR স্ক্যান করে টাকার পরিমাণ দিন।',
+      'পিন দিয়ে কনফার্ম করুন (অ্যাপে ১.৭০%)।',
+    ],
+    ussdSteps: [
+      'ফোন থেকে *269# ডায়াল করে "Cash Out" বেছে নিন।',
+      'এজেন্ট নম্বর, পরিমাণ ও পিন দিয়ে সম্পন্ন করুন (১.৮০% বা ন্যূনতম ৳১০)।',
+    ],
+    atmSteps: [
+      'ONE Bank (OBL) বা MTB এটিএম ও ব্রাঞ্চ থেকে তুললে মাত্র ১.০০% (৳১০/হাজার, ন্যূনতম ৳৫) চার্জ লাগে।',
+    ],
+    tip: '💡 USSD-তে ছোট অ্যামাউন্ট তুললে ন্যূনতম ৳১০ চার্জ কাটতে পারে, তাই অ্যাপ বা এটিএম ব্যবহার করা সাশ্রয়ী।',
+  },
+  {
+    id: 'meghnapay',
+    nameBn: 'মেঘনাপে',
+    nameEn: 'MeghnaPay',
+    color: '#0f766e',
+    ussd: '*735#',
+    appSteps: [
+      'মেঘনাপে অ্যাপে লগইন করে "Cash Out" নির্বাচন করুন।',
+      'এজেন্ট নম্বর বা QR স্ক্যান করে টাকার পরিমাণ লিখুন।',
+      'পিন দিয়ে লেনদেন নিশ্চিত করুন (অ্যাপে ১.৪০%)।',
+    ],
+    ussdSteps: [
+      'ফোনে *735# ডায়াল করে "Cash Out" মেনুতে যান।',
+      'এজেন্ট নম্বর, পরিমাণ ও পিন দিয়ে কনফার্ম করুন (১.৬০% বা ন্যূনতম ৳৫)।',
+    ],
+    atmSteps: [
+      'ব্যাংক ব্রাঞ্চ বা এটিএম বুথ থেকে ক্যাশ আউট করলে ১.০০% (ন্যূনতম ৳৫) চার্জ প্রযোজ্য।',
+    ],
+    tip: '🔒 নিরাপত্তা টিপস: কখনোই কাউকে আপনার পিন বা OTP বলবেন না। ক্যাশ আউট করার আগে স্ক্রিনে প্রদর্শিত চার্জ মিলিয়ে নিন।',
+  },
+];
+
+let selectedGuideFilter = 'all';
+
+function renderGuideFilter() {
+  const filters = [
+    { id: 'all', name: 'সবগুলো', color: '#111827' },
+    ...GUIDE_DATA.map((g) => ({ id: g.id, name: g.nameBn, color: g.color })),
+  ];
+  el.guideFilterBar.innerHTML = filters.map((f) => {
+    const active = selectedGuideFilter === f.id ? 'active' : '';
+    return `<button type="button" class="guide-filter-btn ${active}" data-guide-filter="${f.id}" style="--g-color:${f.color}">${f.name}</button>`;
+  }).join('');
+}
+
+function renderGuides() {
+  const list = selectedGuideFilter === 'all'
+    ? GUIDE_DATA
+    : GUIDE_DATA.filter((g) => g.id === selectedGuideFilter);
+
+  el.guideGrid.innerHTML = list.map((g) => `
+    <article class="guide-card" style="--g-color:${g.color}">
+      <div class="guide-card-head">
+        <div class="guide-title-wrap">
+          <span class="guide-badge-dot"></span>
+          <div>
+            <h3>${g.nameBn}</h3>
+            <div class="guide-sub">${g.nameEn} ক্যাশ আউট নির্দেশিকা</div>
+          </div>
+        </div>
+        <button type="button" class="ussd-copy-btn" data-copy-ussd="${g.ussd}" title="কোড কপি করুন">
+          ${g.ussd} 📋
+        </button>
+      </div>
+
+      <div class="guide-section">
+        <div class="guide-section-title">📱 অ্যাপ দিয়ে ক্যাশ আউট</div>
+        <ol class="guide-steps">
+          ${g.appSteps.map((s) => `<li>${s}</li>`).join('')}
+        </ol>
+      </div>
+
+      <div class="guide-section">
+        <div class="guide-section-title">📞 USSD কোড (${g.ussd}) দিয়ে</div>
+        <ol class="guide-steps">
+          ${g.ussdSteps.map((s) => `<li>${s}</li>`).join('')}
+        </ol>
+      </div>
+
+      <div class="guide-section">
+        <div class="guide-section-title">🏧 এটিএম / ব্যাংক / বিশেষ তথ্য</div>
+        <ol class="guide-steps">
+          ${g.atmSteps.map((s) => `<li>${s}</li>`).join('')}
+        </ol>
+      </div>
+
+      <div class="guide-note">${g.tip}</div>
+    </article>
+  `).join('');
+}
 
 function applyThemeColor(color) {
   document.documentElement.style.setProperty('--accent', color);
@@ -885,7 +1108,30 @@ if (localStorage.getItem('taka_hishab_theme') === 'dark') {
   el.themeToggle.querySelector('.theme-icon').textContent = '☀️';
 }
 
+// Guide events
+el.guideFilterBar.addEventListener('click', (e) => {
+  const btn = e.target.closest('.guide-filter-btn');
+  if (!btn) return;
+  selectedGuideFilter = btn.dataset.guideFilter;
+  renderGuideFilter();
+  renderGuides();
+});
+
+el.guideGrid.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.ussd-copy-btn');
+  if (!btn) return;
+  const code = btn.dataset.copyUssd;
+  try {
+    await navigator.clipboard.writeText(code);
+    showToast(`${code} কপি হয়েছে!`);
+  } catch {
+    showToast(`কোড: ${code}`);
+  }
+});
+
 // Initial Render
 renderProviders();
 renderChannels();
 renderResult();
+renderGuideFilter();
+renderGuides();
